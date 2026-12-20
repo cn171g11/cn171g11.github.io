@@ -12,6 +12,7 @@
 | `/blog/` | 博客文章列表 | 本仓库 |
 | `/blog/<文章名>/` | 单篇文章 | 本仓库 `_posts/` |
 | `/mma-guessr/` | MmaGuessr · 街景猜位置游戏 | [cn171g11/mma-guessr](https://github.com/cn171g11/mma-guessr) |
+| `/map-tile-workbench/` | 多源瓦片叠加工作台 + 瓦片 URL 参考教程 | [cn171g11/map-tile-workbench](https://github.com/cn171g11/map-tile-workbench) |
 | `/ad-speedrun-optimizer/` | 反物质维度 · 速通优化器 | [cn171g11/ad-speedrun-optimizer](https://github.com/cn171g11/ad-speedrun-optimizer) |
 | `/tencent-panorama-workbench/city-viewer/` | 腾讯街景查看器（全国）| [cn171g11/panorama-workbench](https://github.com/cn171g11/panorama-workbench) |
 | `/baidu-panorama-workbench/city-viewer/` | 百度街景查看器（全国）| — |
@@ -97,6 +98,7 @@ git push
 
 ## 变更历史
 
+- 2026-12-20 新增独立仓库 `map-tile-workbench` 托管「多源瓦片叠加工作台」与「瓦片 URL 参考教程」，两页互通跳转；主页仅保留一个入口指向工作台（`leaflet.html`）
 - 2026-12-20 启用 Jekyll 博客：新增 `_config.yml`、`_layouts/`、`blog/` 列表页与两篇示例文章，移除 `.nojekyll`
 - 2026-12-20 主页重构为新粗野主义风格链接枢纽：左侧个人卡片 + 右侧「精选 / 项目 / 社交 / 博客 / 服务器」分组，内联 SVG 图标，支持中英文切换，并加入经确认的社交账号（GitHub / Bilibili / X / YouTube / osu! / OpenStreetMap / Linktree）
 - 2026-12-20 风格重构：改为浅色瑞士排版（Swiss Editorial）—— 暖白纸感底、衬线大字标题、朱红单强调色、编号式项目列表（悬停整行反色）、顶栏导航与元信息格，替代原深色玻璃卡片风格
