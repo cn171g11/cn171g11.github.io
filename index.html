@@ -1,124 +1,165 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-lang="zh">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>cn171g11 · Projects</title>
-<meta name="description" content="cn171g11 的个人项目主页 — MmaGuessr 街景猜位置游戏、全国街景查看器、反物质维度速通优化器等">
+<title>cn171g11 · Links</title>
+<meta name="description" content="cn171g11 的个人链接枢纽 — MmaGuessr 街景猜位置游戏、全国街景查看器、博客与社交账号">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
 <style>
+/* 双语：默认中文；data-lang="en" 时切到英文（内联，避免外链加载失败时中英同屏） */
+html[data-lang="zh"] .en{display:none !important}
+html[data-lang="en"] .zh{display:none !important}
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --paper:#f6f4ef;--ink:#141414;--muted:#6e6a63;--line:#d8d3c9;
-  --accent:#e2411f;--soft:#ece9e1;
+  --bg:#fff6e5;--ink:#141414;--paper:#ffffff;
+  --blue:#58a6ff;--gold:#ffd700;--green:#6ee7a0;--pink:#ff9ec4;
+  --purple:#c4b5fd;--red:#ff7b7b;--teal:#5eead4;--orange:#ffb86b;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
-  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
-  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Inter","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --bw:3px;--sh:6px 6px 0 var(--ink);
 }
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:var(--sans);
-  -webkit-font-smoothing:antialiased;line-height:1.6}
-.wrap{max-width:1120px;margin:0 auto;padding:0 28px 80px}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;
+  background-image:radial-gradient(rgba(20,20,20,.13) 1.3px,transparent 1.3px);
+  background-size:24px 24px;background-attachment:fixed;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
 
 /* ---------- 顶栏 ---------- */
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding:22px 0;border-bottom:1px solid var(--ink);font-family:var(--mono);font-size:12px;
-  letter-spacing:.08em;text-transform:uppercase}
-.topbar .brand{font-weight:700}
-.topbar .brand i{color:var(--accent);font-style:normal}
-.topbar nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.topbar a{color:var(--ink);text-decoration:none;position:relative;padding-bottom:2px}
-.topbar a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--ink);transition:width .25s}
-.topbar a:hover::after{width:100%}
-.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,246,229,.92);
+  backdrop-filter:blur(8px);border-bottom:var(--bw) solid var(--ink)}
+.topbar .in{max-width:1160px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.04em;display:flex;align-items:center;gap:8px;text-decoration:none}
+.brand i{width:12px;height:12px;background:var(--blue);border:2px solid var(--ink);border-radius:50%;display:inline-block}
+.lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--paper);box-shadow:3px 3px 0 var(--ink)}
+.lang button{font-family:var(--mono);font-size:12px;font-weight:700;border:none;background:transparent;
+  padding:6px 14px;cursor:pointer;color:var(--ink);transition:background .2s}
+.lang button.on{background:var(--gold)}
+.lang button:hover:not(.on){background:#f1ead9}
+
+/* ---------- 布局 ---------- */
+.shell{max-width:1160px;margin:0 auto;padding:36px 24px 72px;display:grid;
+  grid-template-columns:340px 1fr;gap:34px;align-items:start}
+
+/* ---------- 个人信息卡 ---------- */
+.profile{position:sticky;top:78px;background:var(--paper);border:var(--bw) solid var(--ink);
+  border-radius:20px;box-shadow:var(--sh);padding:28px 24px 24px;text-align:center;
+  animation:pop .6s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.avatar{width:104px;height:104px;border-radius:50%;border:var(--bw) solid var(--ink);margin:0 auto;
+  box-shadow:5px 5px 0 var(--blue);overflow:hidden;background:var(--blue)}
+.avatar img{width:100%;height:100%;display:block;object-fit:cover}
+.profile h1{font-size:28px;font-weight:800;letter-spacing:-.02em;margin-top:18px}
+.profile .handle{font-family:var(--mono);font-size:13px;color:#5c574e;margin-top:4px}
+.profile .bio{font-size:14px;color:#2c2a26;margin-top:14px;text-align:left}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.chip{font-family:var(--mono);font-size:11px;padding:4px 10px;border:2px solid var(--ink);border-radius:999px;background:#fff}
+.chip.a{background:var(--green)}.chip.b{background:var(--gold)}.chip.c{background:var(--purple)}
+.mini{display:flex;justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.mini a{width:44px;height:44px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:12px;
+  font-family:var(--mono);font-size:12px;font-weight:700;text-decoration:none;box-shadow:3px 3px 0 var(--ink);
+  transition:transform .15s,box-shadow .15s;background:var(--paper)}
+.mini a:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.mini a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.mini a .ic{font-size:20px}
+.mini a.bili{background:var(--pink)}.mini a.x{background:var(--ink);color:#fff}
+.mini a.yt{background:var(--red)}.mini a.osu{background:var(--purple)}
+.mini a.osm{background:var(--green)}.mini a.lt{background:var(--teal)}
+.mini a.gh{background:var(--blue)}
+.status{margin-top:20px;padding-top:16px;border-top:2px dashed rgba(20,20,20,.25);
+  font-family:var(--mono);font-size:11px;color:#5c574e;display:flex;align-items:center;justify-content:center;gap:8px}
+.status i{width:9px;height:9px;border-radius:50%;background:#22c55e;border:2px solid var(--ink);
   animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+@keyframes pulse{50%{opacity:.3}}
 
-/* ---------- Hero ---------- */
-.hero{padding:64px 0 0;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
-.hero .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
-.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(56px,11vw,148px);line-height:.92;
-  letter-spacing:-.04em;margin-left:-.04em}
-.hero h1 em{font-style:italic;color:var(--accent)}
-.hero .lead{margin-top:30px;font-size:clamp(17px,2.1vw,24px);max-width:720px;color:#2a2825;font-weight:400}
-.hero .lead b{font-weight:600;border-bottom:2px solid var(--accent);padding-bottom:1px}
+/* ---------- 右侧链接区 ---------- */
+.group{margin-bottom:36px;animation:pop .6s cubic-bezier(.2,.9,.3,1.1) both}
+.group:nth-of-type(2){animation-delay:.06s}.group:nth-of-type(3){animation-delay:.12s}
+.group:nth-of-type(4){animation-delay:.18s}.group:nth-of-type(5){animation-delay:.24s}
+.ghead{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.ghead .tag{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--ink);color:#fff;padding:5px 12px;border-radius:8px}
+.ghead .line{flex:1;height:var(--bw);background:var(--ink);border-radius:2px}
+.ghead .cnt{font-family:var(--mono);font-size:12px;color:#5c574e}
 
-/* 元信息格 */
-.meta{display:grid;grid-template-columns:repeat(4,1fr);margin-top:52px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
-.meta div{padding:18px 20px 20px;border-left:1px solid var(--line)}
-.meta div:first-child{border-left:none;padding-left:0}
-.meta dt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.meta dd{font-size:15px;font-weight:500}
-.meta dd a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .2s}
-.meta dd a:hover{border-color:var(--accent)}
+/* 链接行 */
+.row{display:flex;align-items:center;gap:16px;text-decoration:none;background:var(--paper);
+  border:var(--bw) solid var(--ink);border-radius:16px;padding:16px 18px;margin-bottom:14px;
+  box-shadow:var(--sh);transition:transform .15s,box-shadow .15s}
+.row:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.row:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.row .ico{flex:none;width:52px;height:52px;border:2px solid var(--ink);border-radius:14px;display:grid;
+  place-items:center;font-size:26px;box-shadow:3px 3px 0 var(--ink)}
+.row .txt{flex:1;min-width:0}
+.row .t{font-size:17px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row .t .badge{font-family:var(--mono);font-size:10px;font-weight:700;background:var(--gold);
+  border:2px solid var(--ink);border-radius:999px;padding:1px 8px;letter-spacing:.04em}
+.row .d{font-size:13px;color:#4a463e;margin-top:3px}
+.row .dom{font-family:var(--mono);font-size:11px;color:#7a7468;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .go{flex:none;font-family:var(--mono);font-size:13px;font-weight:700;padding:6px 10px;border:2px solid var(--ink);
+  border-radius:10px;background:#fff;transition:background .15s,transform .15s}
+.row:hover .go{background:var(--gold);transform:translateX(3px)}
+.row .mk{font-family:var(--mono);font-size:15px;font-weight:800;letter-spacing:-.02em}
 
-/* ---------- 区块标题 ---------- */
-.sec{display:flex;align-items:baseline;gap:18px;margin:76px 0 6px}
-.sec .no{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.1em}
-.sec h2{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
-.sec .rule{flex:1;height:1px;background:var(--line)}
-.sec .count{font-family:var(--mono);font-size:12px;color:var(--muted)}
+/* 精选大卡 */
+.feature{display:block;text-decoration:none;background:var(--blue);border:var(--bw) solid var(--ink);
+  border-radius:20px;padding:26px 24px;box-shadow:8px 8px 0 var(--ink);margin-bottom:16px;
+  transition:transform .15s,box-shadow .15s}
+.feature:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--ink)}
+.feature:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+.feature .k{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  background:var(--ink);color:#fff;display:inline-block;padding:4px 10px;border-radius:8px}
+.feature h3{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:14px;line-height:1.15;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.feature h3 .ic{font-size:34px}
+.feature p{font-size:14px;margin-top:10px;max-width:560px}
+.feature .more{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-family:var(--mono);font-size:12px;font-weight:700;
+  background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:7px 12px;box-shadow:3px 3px 0 var(--ink)}
 
-/* ---------- 项目列表 ---------- */
-.list{border-top:1px solid var(--ink)}
-.row{display:grid;grid-template-columns:76px 1.1fr 1.5fr auto;gap:28px;align-items:start;
-  padding:30px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);
-  position:relative;transition:background .3s,padding .3s cubic-bezier(.2,.7,.2,1)}
-.row::before{content:"";position:absolute;inset:0 -28px;background:var(--ink);transform:scaleY(0);
-  transform-origin:bottom;transition:transform .35s cubic-bezier(.2,.7,.2,1);z-index:0}
-.row>*{position:relative;z-index:1}
-.row:hover::before{transform:scaleY(1);transform-origin:top}
-.row:hover{color:var(--paper);padding-left:18px}
-.row .idx{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:6px;transition:color .3s}
-.row:hover .idx{color:var(--accent)}
-.row .title{font-family:var(--serif);font-size:clamp(22px,2.6vw,32px);font-weight:700;line-height:1.2;letter-spacing:-.01em}
-.row .title small{display:block;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--muted);margin-top:10px;transition:color .3s}
-.row:hover .title small{color:#b9b4aa}
-.row .desc{font-size:14px;line-height:1.75;color:#3d3a35;transition:color .3s;padding-top:6px}
-.row:hover .desc{color:#d9d5cc}
-.row .go{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
-  white-space:nowrap;padding-top:8px;display:flex;align-items:center;gap:10px;transition:color .3s}
-.row:hover .go{color:var(--accent)}
-.row .go span{display:inline-block;transition:transform .3s}
-.row:hover .go span{transform:translateX(8px)}
-.row:nth-child(1){animation:rise .7s .05s cubic-bezier(.2,.7,.2,1) both}
-.row:nth-child(2){animation:rise .7s .12s cubic-bezier(.2,.7,.2,1) both}
-.row:nth-child(3){animation:rise .7s .19s cubic-bezier(.2,.7,.2,1) both}
-.row:nth-child(4){animation:rise .7s .26s cubic-bezier(.2,.7,.2,1) both}
-.row:nth-child(5){animation:rise .7s .33s cubic-bezier(.2,.7,.2,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+/* 社交双列 */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid2 .row{margin-bottom:0}
+.grid2 .row .ico{width:46px;height:46px;font-size:22px}
+.grid2 .row .d{font-size:12px}
 
-/* ---------- MC 横幅 ---------- */
-.mc{margin-top:76px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;
-  border:1px solid var(--ink);padding:26px 28px;background:var(--soft)}
-.mc .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.mc h3{font-family:var(--serif);font-size:24px;font-weight:700;margin-bottom:6px}
-.mc p{font-size:13px;color:var(--muted)}
-.mc a.ban{display:block;border:1px solid var(--line);background:#fff;padding:6px;transition:transform .3s,border-color .3s}
-.mc a.ban:hover{transform:translateY(-3px);border-color:var(--accent)}
-.mc a.ban img{display:block;max-width:100%;height:auto}
+/* 博客卡 */
+.blogcard{display:flex;align-items:center;gap:18px;text-decoration:none;background:var(--gold);
+  border:var(--bw) solid var(--ink);border-radius:20px;padding:22px 24px;box-shadow:8px 8px 0 var(--ink);
+  transition:transform .15s,box-shadow .15s}
+.blogcard:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--ink)}
+.blogcard .ico{flex:none;width:60px;height:60px;border:2px solid var(--ink);border-radius:16px;background:var(--paper);
+  display:grid;place-items:center;font-size:30px;box-shadow:3px 3px 0 var(--ink)}
+.blogcard h3{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.blogcard p{font-size:13px;margin-top:4px}
+.blogcard .go{margin-left:auto;flex:none;font-family:var(--mono);font-size:13px;font-weight:700;background:var(--paper);
+  border:2px solid var(--ink);border-radius:10px;padding:8px 12px;box-shadow:3px 3px 0 var(--ink)}
 
-/* ---------- Footer ---------- */
-footer{margin-top:88px;padding-top:24px;border-top:1px solid var(--ink);
-  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
-  font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.06em}
-footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
-footer a:hover{border-color:var(--accent);color:var(--accent)}
+/* 服务器 */
+.mc{background:var(--paper);border:var(--bw) solid var(--ink);border-radius:20px;padding:20px 22px;box-shadow:var(--sh)}
+.mc .h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.mc .h .ic{font-size:22px}
+.mc .h b{font-size:17px}
+.mc .h span{font-family:var(--mono);font-size:11px;background:var(--green);border:2px solid var(--ink);border-radius:999px;padding:1px 9px}
+.mc a{display:block;border:2px solid var(--ink);border-radius:12px;overflow:hidden;transition:transform .15s}
+.mc a:hover{transform:translate(-2px,-2px)}
+.mc img{display:block;width:100%;height:auto}
 
-@media(max-width:860px){
-  .meta{grid-template-columns:repeat(2,1fr)}
-  .meta div:nth-child(3){border-left:none;padding-left:0;border-top:1px solid var(--line)}
-  .meta div:nth-child(4){border-top:1px solid var(--line)}
-  .row{grid-template-columns:44px 1fr;gap:10px 16px}
-  .row .desc{grid-column:2}
-  .row .go{grid-column:2}
-  .mc{grid-template-columns:1fr}
-  .row:hover{padding-left:8px}
+footer{max-width:1160px;margin:0 auto;padding:0 24px 40px;font-family:var(--mono);font-size:12px;color:#5c574e;
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{text-decoration:none;border-bottom:1px solid currentColor}
+
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr;gap:28px}
+  .profile{position:static}
 }
-@media(max-width:520px){
-  .topbar nav{gap:14px}
-  .hero{padding-top:44px}
+@media(max-width:560px){
+  .grid2{grid-template-columns:1fr}
+  .row .go{display:none}
+  .feature h3{font-size:24px}
+  .topbar .in{padding:10px 16px}
+  .shell{padding:24px 16px 56px}
+  footer{padding:0 16px 32px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -126,94 +167,220 @@ footer a:hover{border-color:var(--accent);color:var(--accent)}
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header class="topbar">
-    <div class="brand">cn171g11<i>.</i>github.io</div>
-    <nav>
-      <a href="#projects">Projects</a>
-      <a href="#server">Server</a>
-      <a href="https://github.com/cn171g11" target="_blank" rel="noopener">GitHub ↗</a>
-      <span><span class="dot"></span>Online</span>
-    </nav>
-  </header>
+<!-- SVG 图标精灵 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M16 8l-2.2 5.8L8 16l2.2-5.8z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.8"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></symbol>
+  <symbol id="i-pick" viewBox="0 0 24 24"><path d="M4 8c4-5 12-5 16 0"/><path d="M12 4v17"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="3"/><path d="M8 3l3 4M16 3l-3 4"/><path d="M9 12v2M15 12v2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+  <symbol id="i-road" viewBox="0 0 24 24"><path d="M7 21L10 3M17 21L14 3"/><path d="M12 4v2M12 9.5v2M12 15v2M12 20v1"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10.5 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 1 0-5.7-5.7l-1 1"/><path d="M13.5 10.5a4 4 0 0 0-5.7 0l-3 3a4 4 0 1 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.35 4.8-4.58 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></symbol>
+</svg>
 
-  <section class="hero">
-    <div class="kicker">Personal Index — 2026</div>
-    <h1>cn171<em>g11</em></h1>
-    <p class="lead">做<b>街景数据</b>与<b>地理游戏</b>的人。把 6800 万个街景点位变成可以玩、可以查、可以逛的东西，顺手写点速通工具。</p>
-
-    <dl class="meta">
-      <div><dt>Focus</dt><dd>街景数据 · 地理游戏</dd></div>
-      <div><dt>Main Project</dt><dd><a href="/mma-guessr/">MmaGuessr v2.11</a></dd></div>
-      <div><dt>Data Scale</dt><dd>6800 万+ 街景点位</dd></div>
-      <div><dt>Host</dt><dd><a href="https://github.com/cn171g11" target="_blank" rel="noopener">GitHub Pages</a></dd></div>
-    </dl>
-  </section>
-
-  <div class="sec" id="projects">
-    <span class="no">01</span><h2>Projects</h2><div class="rule"></div><span class="count">5 items</span>
+<div class="topbar"><div class="in">
+  <a class="brand" href="/"><i></i>cn171g11.github.io</a>
+  <div class="lang" role="group" aria-label="语言 / Language">
+    <button id="btn-zh" class="on" onclick="setLang('zh')">中文</button>
+    <button id="btn-en" onclick="setLang('en')">EN</button>
   </div>
+</div></div>
 
-  <div class="list">
+<main class="shell">
 
-    <a class="row" href="/mma-guessr/">
-      <div class="idx">01</div>
-      <div class="title">MmaGuessr · 街景猜位置<small>Game · v2.11</small></div>
-      <div class="desc">GeoGuessr 风格地理猜谜游戏 —— 观察世界各地的随机街景，在地图上标出你猜测的位置，按实际距离计分。支持经典 / 限时 / 多轮竞赛 / 区域限定 / 无限闯关五种模式。</div>
-      <div class="go">Open <span>→</span></div>
-    </a>
-
-    <a class="row" href="/tencent-panorama-workbench/city-viewer/">
-      <div class="idx">02</div>
-      <div class="title">腾讯街景查看器 · 全国<small>Data · 6814 万点位</small></div>
-      <div class="desc">全国腾讯街景元数据查看器，覆盖 33 个省级行政区、306 个地级行政区。支持省 → 市 → 县逐级浏览，提供高德 / 腾讯暗色底图，可按 panoid、路名或坐标搜索，并一键跳转至对应街景。</div>
-      <div class="go">Open <span>→</span></div>
-    </a>
-
-    <a class="row" href="/baidu-panorama-workbench/city-viewer/">
-      <div class="idx">03</div>
-      <div class="title">百度街景查看器 · 全国<small>Data · 414 万点位</small></div>
-      <div class="desc">全国百度街景元数据查看器，覆盖 33 个省级行政区、306 个地级行政区。支持省 → 市 → 县逐级浏览，提供高德 / 腾讯 / OSM 暗色底图，可按 panoid、路名或坐标搜索，并一键跳转至对应街景。</div>
-      <div class="go">Open <span>→</span></div>
-    </a>
-
-    <a class="row" href="/ad-speedrun-optimizer/">
-      <div class="idx">04</div>
-      <div class="title">反物质维度 · 速通优化器<small>Tool · v1.0</small></div>
-      <div class="desc">《Antimatter Dimensions》首次大坍缩（无限）的最快路线与分步操作表。逆向官方源码得到全部核心公式，给出 39 个阶段共 9744 步的可执行操作流水，支持空格追踪。</div>
-      <div class="go">Open <span>→</span></div>
-    </a>
-
-    <a class="row" href="https://app.notion.com/p/3ac41ee86a0281a08b49cd7759af7b7f" target="_blank" rel="noopener">
-      <div class="idx">05</div>
-      <div class="title">游戏文档<small>Docs · Notion</small></div>
-      <div class="desc">MmaGuessr 的玩法教学与全球街景分布说明，在 Notion 上维护。</div>
-      <div class="go">Open <span>↗</span></div>
-    </a>
-
-  </div>
-
-  <div class="sec" id="server">
-    <span class="no">02</span><h2>Server</h2><div class="rule"></div><span class="count">Minecraft</span>
-  </div>
-
-  <section class="mc">
-    <div>
-      <div class="lbl">Minecraft · 实时状态</div>
-      <h3>何意味</h3>
-      <p>我的世界服务器在线状态横幅，点击查看服务器详情页。</p>
+  <!-- 个人信息 -->
+  <aside class="profile">
+    <div class="avatar"><img src="https://github.com/cn171g11.png" alt="cn171g11" onerror="this.style.display='none'"></div>
+    <h1>cn171g11</h1>
+    <div class="handle">@cn171g11 · yzuio</div>
+    <p class="bio">
+      <span class="zh">做街景数据与地理游戏。把 6800 万个街景点位变成可以玩、可以查、可以逛的东西，顺手写点速通工具。目前在南京读高二。</span>
+      <span class="en">I build street-view data tools and geography games — turning 68M+ panorama points into things you can play, search and explore. Also writes speedrun tools. High-school student in Nanjing, China.</span>
+    </p>
+    <div class="chips">
+      <span class="chip a"><span class="zh">街景数据</span><span class="en">Street View</span></span>
+      <span class="chip b"><span class="zh">地理游戏</span><span class="en">Geo Games</span></span>
+      <span class="chip c"><span class="zh">速通工具</span><span class="en">Speedrun</span></span>
     </div>
-    <a class="ban" href="https://www.mc-status.com/zh/servers/cmwt87t7r001801qrf0p87bmi?ref=banner" target="_blank" rel="noopener">
-      <img src="https://www.mc-status.com/banner/server/cmwt87t7r001801qrf0p87bmi" alt="何意味 — Minecraft server status" width="468" height="60">
-    </a>
+    <div class="mini">
+      <a class="gh" href="https://github.com/cn171g11" target="_blank" rel="noopener" title="GitHub"><svg class="ic"><use href="#i-github"/></svg></a>
+      <a class="bili" href="https://space.bilibili.com/504254303" target="_blank" rel="noopener" title="Bilibili"><svg class="ic"><use href="#i-tv"/></svg></a>
+      <a class="x" href="https://x.com/yzuio_K" target="_blank" rel="noopener" title="X (Twitter)"><span style="font-size:17px">𝕏</span></a>
+      <a class="yt" href="https://www.youtube.com/@yzuio" target="_blank" rel="noopener" title="YouTube"><svg class="ic"><use href="#i-play"/></svg></a>
+      <a class="osu" href="https://osu.ppy.sh/users/yzuio" target="_blank" rel="noopener" title="osu!"><svg class="ic"><use href="#i-music"/></svg></a>
+      <a class="osm" href="https://wiki.openstreetmap.org/wiki/User:Yzuio" target="_blank" rel="noopener" title="OpenStreetMap Wiki"><svg class="ic"><use href="#i-road"/></svg></a>
+      <a class="lt" href="https://linktr.ee/yzuio" target="_blank" rel="noopener" title="Linktree"><svg class="ic"><use href="#i-link"/></svg></a>
+    </div>
+    <div class="status"><i></i><span class="zh">在线 · 欢迎串门</span><span class="en">Online · say hi</span></div>
+  </aside>
+
+  <!-- 链接区 -->
+  <section>
+
+    <div class="group">
+      <div class="ghead"><span class="tag"><span class="zh">精选项目</span><span class="en">Featured</span></span><div class="line"></div><span class="cnt">01</span></div>
+      <a class="feature" href="/mma-guessr/">
+        <span class="k">★ <span class="zh">主打</span><span class="en">Main Project</span></span>
+        <h3><svg class="ic"><use href="#i-globe"/></svg><span>MmaGuessr · <span class="zh">街景猜位置</span><span class="en">Street View Geo Guessing</span></span></h3>
+        <p>
+          <span class="zh">GeoGuessr 风格地理猜谜游戏 —— 观察世界各地的随机街景，在地图上标出你猜测的位置，按实际距离计分。支持经典 / 限时 / 多轮竞赛 / 区域限定 / 无限闯关五种模式，题库 1570 道。</span>
+          <span class="en">A GeoGuessr-style game: look at a random street panorama, drop a pin where you think it is, and get scored by distance. Five modes — classic, timed, multi-round race, region-locked and endless. 1,570 curated locations.</span>
+        </p>
+        <span class="more">▶ <span class="zh">开始游戏</span><span class="en">Play now</span></span>
+      </a>
+    </div>
+
+    <div class="group">
+      <div class="ghead"><span class="tag"><span class="zh">全部项目</span><span class="en">Projects</span></span><div class="line"></div><span class="cnt">04</span></div>
+
+      <a class="row" href="/tencent-panorama-workbench/city-viewer/">
+        <div class="ico" style="background:var(--teal)"><svg class="ic"><use href="#i-compass"/></svg></div>
+        <div class="txt">
+          <div class="t"><span class="zh">腾讯街景查看器 · 全国</span><span class="en">Tencent Street View Viewer · China</span><span class="badge">6814 万</span></div>
+          <div class="d"><span class="zh">覆盖 33 省 / 306 市，逐级浏览，按 panoid、路名或坐标搜索，一键跳转街景</span><span class="en">33 provinces / 306 cities, drill down, search by panoid, road name or coordinates</span></div>
+          <div class="dom">/tencent-panorama-workbench/city-viewer/</div>
+        </div>
+        <span class="go">GO →</span>
+      </a>
+
+      <a class="row" href="/baidu-panorama-workbench/city-viewer/">
+        <div class="ico" style="background:var(--red)"><svg class="ic"><use href="#i-pin"/></svg></div>
+        <div class="txt">
+          <div class="t"><span class="zh">百度街景查看器 · 全国</span><span class="en">Baidu Street View Viewer · China</span><span class="badge">414 万</span></div>
+          <div class="d"><span class="zh">覆盖 33 省 / 306 市，支持高德 / 腾讯 / OSM 暗色底图与 panoid 搜索</span><span class="en">33 provinces / 306 cities, with AMap / Tencent / OSM dark basemaps and panoid search</span></div>
+          <div class="dom">/baidu-panorama-workbench/city-viewer/</div>
+        </div>
+        <span class="go">GO →</span>
+      </a>
+
+      <a class="row" href="/ad-speedrun-optimizer/">
+        <div class="ico" style="background:var(--purple)"><svg class="ic"><use href="#i-atom"/></svg></div>
+        <div class="txt">
+          <div class="t"><span class="zh">反物质维度 · 速通优化器</span><span class="en">Antimatter Dimensions · Speedrun Optimizer</span><span class="badge">v1.0</span></div>
+          <div class="d"><span class="zh">首次大坍缩的最快路线：39 个阶段共 9744 步可执行操作流水，支持空格追踪</span><span class="en">Fastest first Big Crunch route: 39 phases, 9,744 executable steps, with space-bar tracking</span></div>
+          <div class="dom">/ad-speedrun-optimizer/</div>
+        </div>
+        <span class="go">GO →</span>
+      </a>
+
+      <a class="row" href="https://app.notion.com/p/3ac41ee86a0281a08b49cd7759af7b7f" target="_blank" rel="noopener">
+        <div class="ico" style="background:var(--orange)"><svg class="ic"><use href="#i-book"/></svg></div>
+        <div class="txt">
+          <div class="t"><span class="zh">游戏文档</span><span class="en">Game Docs</span><span class="badge">Notion</span></div>
+          <div class="d"><span class="zh">MmaGuessr 的玩法教学与全球街景分布说明</span><span class="en">MmaGuessr gameplay guide and worldwide street-view coverage notes</span></div>
+          <div class="dom">app.notion.com</div>
+        </div>
+        <span class="go">↗</span>
+      </a>
+    </div>
+
+    <div class="group">
+      <div class="ghead"><span class="tag"><span class="zh">社交媒体</span><span class="en">Social</span></span><div class="line"></div><span class="cnt">07</span></div>
+      <div class="grid2">
+
+        <a class="row" href="https://github.com/cn171g11" target="_blank" rel="noopener">
+          <div class="ico" style="background:var(--blue)"><svg class="ic"><use href="#i-github"/></svg></div>
+          <div class="txt">
+            <div class="t">GitHub</div>
+            <div class="d"><span class="zh">开源代码与全部项目仓库</span><span class="en">All my code &amp; repositories</span></div>
+            <div class="dom">github.com/cn171g11</div>
+          </div>
+        </a>
+
+        <a class="row" href="https://space.bilibili.com/504254303" target="_blank" rel="noopener">
+          <div class="ico" style="background:var(--pink)"><svg class="ic"><use href="#i-tv"/></svg></div>
+          <div class="txt">
+            <div class="t">Bilibili</div>
+            <div class="d"><span class="zh">视频动态</span><span class="en">Videos &amp; updates</span></div>
+            <div class="dom">space.bilibili.com/504254303</div>
+          </div>
+        </a>
+
+        <a class="row" href="https://x.com/yzuio_K" target="_blank" rel="noopener">
+          <div class="ico" style="background:var(--ink);color:#fff"><span class="mk">𝕏</span></div>
+          <div class="txt">
+            <div class="t">X (Twitter)</div>
+            <div class="d"><span class="zh">日常碎碎念</span><span class="en">Random thoughts</span></div>
+            <div class="dom">x.com/yzuio_K</div>
+          </div>
+        </a>
+
+        <a class="row" href="https://www.youtube.com/@yzuio" target="_blank" rel="noopener">
+          <div class="ico" style="background:var(--red)"><svg class="ic"><use href="#i-play"/></svg></div>
+          <div class="txt">
+            <div class="t">YouTube</div>
+            <div class="d"><span class="zh">视频频道</span><span class="en">Video channel</span></div>
+            <div class="dom">youtube.com/@yzuio</div>
+          </div>
+        </a>
+
+        <a class="row" href="https://osu.ppy.sh/users/yzuio" target="_blank" rel="noopener">
+          <div class="ico" style="background:var(--purple)"><svg class="ic"><use href="#i-music"/></svg></div>
+          <div class="txt">
+            <div class="t">osu!</div>
+            <div class="d"><span class="zh">音游玩家 / 谱面作者</span><span class="en">Player &amp; mapper</span></div>
+            <div class="dom">osu.ppy.sh/users/yzuio</div>
+          </div>
+        </a>
+
+        <a class="row" href="https://wiki.openstreetmap.org/wiki/User:Yzuio" target="_blank" rel="noopener">
+          <div class="ico" style="background:var(--green)"><svg class="ic"><use href="#i-road"/></svg></div>
+          <div class="txt">
+            <div class="t">OpenStreetMap</div>
+            <div class="d"><span class="zh">中国国道关系检修计划</span><span class="en">China national highway review</span></div>
+            <div class="dom">wiki.openstreetmap.org</div>
+          </div>
+        </a>
+
+        <a class="row" href="https://linktr.ee/yzuio" target="_blank" rel="noopener">
+          <div class="ico" style="background:var(--teal)"><svg class="ic"><use href="#i-link"/></svg></div>
+          <div class="txt">
+            <div class="t">Linktree</div>
+            <div class="d"><span class="zh">其他平台汇总</span><span class="en">All other links</span></div>
+            <div class="dom">linktr.ee/yzuio</div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="ghead"><span class="tag"><span class="zh">博客</span><span class="en">Blog</span></span><div class="line"></div><span class="cnt">NEW</span></div>
+      <a class="blogcard" href="/blog/">
+        <div class="ico"><svg class="ic"><use href="#i-pencil"/></svg></div>
+        <div>
+          <h3><span class="zh">我的博客</span><span class="en">My Blog</span></h3>
+          <p><span class="zh">写技术笔记、游戏心得与折腾记录 —— 用 Markdown 写完推送即发布</span><span class="en">Tech notes, gaming write-ups and tinkering logs — write Markdown, push, done</span></p>
+        </div>
+        <span class="go">→</span>
+      </a>
+    </div>
+
+    <div class="group">
+      <div class="ghead"><span class="tag"><span class="zh">服务器</span><span class="en">Server</span></span><div class="line"></div><span class="cnt">MC</span></div>
+      <div class="mc">
+        <div class="h"><svg class="ic"><use href="#i-pick"/></svg><b>何意味</b><span>Minecraft</span></div>
+        <a href="https://www.mc-status.com/zh/servers/cmwt87t7r001801qrf0p87bmi?ref=banner" target="_blank" rel="noopener">
+          <img src="https://www.mc-status.com/banner/server/cmwt87t7r001801qrf0p87bmi" alt="何意味 — Minecraft server status" width="468" height="60">
+        </a>
+      </div>
+    </div>
+
   </section>
+</main>
 
-  <footer>
-    <span>© 2026 cn171g11 — 源码见 <a href="https://github.com/cn171g11" target="_blank" rel="noopener">github.com/cn171g11</a></span>
-    <span>Set in Georgia &amp; Mono · Hosted on GitHub Pages</span>
-  </footer>
+<footer>
+  <span>© 2026 cn171g11 · <a href="https://github.com/cn171g11/cn171g11.github.io" target="_blank" rel="noopener">Source</a></span>
+  <span><span class="zh">由 GitHub Pages 托管</span><span class="en">Hosted on GitHub Pages</span></span>
+</footer>
 
-</div>
+<script src="/assets/lang.js"></script>
 </body>
 </html>

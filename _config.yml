@@ -1,0 +1,30 @@
+# cn171g11.github.io — 站点与博客配置
+title: cn171g11 · Blog
+description: cn171g11 的博客 —— 技术笔记、游戏心得与折腾记录
+url: "https://cn171g11.github.io"
+baseurl: ""
+lang: zh-CN
+
+# Markdown 渲染
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+
+# 文章固定链接：/blog/文章名/
+permalink: /blog/:title/
+
+# 文章默认使用 post 布局
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+# 不参与构建的文件
+exclude:
+  - README.md
+  - .gitignore
+  - LICENSE

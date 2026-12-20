@@ -1,0 +1,41 @@
+---
+layout: default
+title: 博客
+description: cn171g11 的博客 —— 技术笔记、游戏心得与折腾记录
+---
+
+<section class="hero">
+  <h1><svg class="ic"><use href="#i-pencil"/></svg><span class="zh">我的博客</span><span class="en">My Blog</span></h1>
+  <p>
+    <span class="zh">技术笔记、游戏心得与折腾记录。文章用 Markdown 写，放在仓库的 <code>_posts/</code> 目录里，推送后 GitHub Pages 会自动编译上线。</span>
+    <span class="en">Tech notes, gaming write-ups and tinkering logs. Posts are plain Markdown files in the repo's <code>_posts/</code> folder — push and GitHub Pages builds them automatically.</span>
+  </p>
+  <div class="note">
+    <span class="zh">新文章：在仓库的 <code>_posts/</code> 里新建 <code>年-月-日-文章名.md</code>，开头写上标题和日期，保存后推送即可。详细步骤见仓库 README 的「怎么写博客」。</span>
+    <span class="en">New post: create <code>YYYY-MM-DD-slug.md</code> under <code>_posts/</code>, add the title/date header, commit and push. Full steps are in the repo README.</span>
+  </div>
+</section>
+
+<div class="count">
+  <span><span class="zh">共</span><span class="en">Total</span> {{ site.posts | size }} <span class="zh">篇文章</span><span class="en">posts</span></span>
+</div>
+
+{% if site.posts.size > 0 %}
+<ul class="posts">
+  {% for post in site.posts %}
+  <li>
+    <a href="{{ post.url | relative_url }}">
+      <div class="date">{{ post.date | date: "%Y-%m-%d" }}</div>
+      <h2>{{ post.title }}</h2>
+      {% if post.description or post.excerpt %}<p>{{ post.description | default: post.excerpt | strip_html | truncate: 120 }}</p>{% endif %}
+      {% if post.tags %}<div class="tags">{% for t in post.tags %}<span>#{{ t }}</span>{% endfor %}</div>{% endif %}
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="empty">
+  <span class="zh">还没有文章，去 <code>_posts/</code> 里写第一篇吧。</span>
+  <span class="en">No posts yet — write your first one in <code>_posts/</code>.</span>
+</div>
+{% endif %}
