@@ -2,17 +2,17 @@
 layout: default
 ---
 <article class="article">
-  <div class="meta">
-    <span><span class="zh">发布于</span><span class="en">Posted</span> {{ page.date | date: "%Y-%m-%d" }}</span>
-    {% if page.tags %}{% for t in page.tags %}<span class="tag">#{{ t }}</span>{% endfor %}{% endif %}
-  </div>
   <h1>{{ page.title }}</h1>
+  <div class="meta">
+    <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+    {% if page.tags %}{% for t in page.tags %}<span>#{{ t }}</span>{% endfor %}{% endif %}
+  </div>
   <div class="sep"></div>
 
   {{ content }}
 </article>
 
 <div class="pager">
-  <a href="/blog/">← <span class="zh">返回文章列表</span><span class="en">Back to posts</span></a>
-  <a href="/"><svg class="ic"><use href="#i-home"/></svg><span class="zh">回到主页</span><span class="en">Home</span></a>
+  <a href="/blog/">← <span class="zh">文章列表</span><span class="en">All posts</span></a>
+  <a href="/"><span class="zh">主页</span><span class="en">Home</span></a>
 </div>
